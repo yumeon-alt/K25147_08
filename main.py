@@ -19,38 +19,54 @@ def janken():
 # 3. じゃんけんデータ送信先とじゃんけん結果表示画面
 @app.route('/janken/play', methods=["POST"])
 @app.route('/janken/play', methods=["POST"])
+@app.route('/janken/play', methods=["POST"])
 def janken_play():
-
-    # <input type="text" id="your_name" name="name">
     name = request.form.get("name")
     if not name:
         name = "名無しさん"
     
-    # <input type="radio" id="hand_rock" value="rock" name="hand">
-    # <input type="radio" id="hand_scissor" value="scissor" name="hand">
-    # <input type="radio" id="hand_paper" value="paper" name="hand">
     hand = request.form.get("hand", None)
+    is_settai = request.form.get("is_settai")  # チェック時は "on"、未チェック時は None
 
-    # リストの中からランダムに選ぶ
-    cpu = random.choice(["rock", "scissor", "paper"])
+    # 接待モードの判定と処理
+    if is_settai:
+        if not hand:
+            hand = "rock"  # 未選択時はグー扱いにする
+        
+        # プレイヤーの手に合わせてCPUが絶対に負ける手を選択
+        if hand == "rock":
+            cpu = "scissor"
+        elif hand == "scissor":
+            cpu = "paper"
+        elif hand == "paper":
+            cpu = "rock"
+    else:
+        # 通常モード：ランダム
+        cpu = random.choice(["rock", "scissor", "paper"])
 
-    # じゃんけん処理
+    # 勝敗判定と 勝利フラグ(is_win) の設定
+    is_win = False  # 初期値としてFalseを設定
+
+    # じゃんけん判定処理
     if hand == cpu:
         result_message = "あいこ"
     else:
         if hand == "rock":
             if cpu == "scissor":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "scissor":
             if cpu == "paper":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "paper":
             if cpu == "rock":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         else:
@@ -61,8 +77,8 @@ def janken_play():
                            result_message=result_message,
                            name=name,
                            hand=hand,
-                           cpu=cpu)
-
+                           cpu=cpu,
+                           is_win=is_win)
 
 if __name__ == '__main__':
     # portは適宜書き換えてください
