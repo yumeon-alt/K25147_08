@@ -44,6 +44,9 @@ def janken_play():
         # 通常モード：ランダム
         cpu = random.choice(["rock", "scissor", "paper"])
 
+    # 勝敗判定と 勝利フラグ(is_win) の設定
+    is_win = False  # 初期値としてFalseを設定
+
     # じゃんけん判定処理
     if hand == cpu:
         result_message = "あいこ"
@@ -51,26 +54,31 @@ def janken_play():
         if hand == "rock":
             if cpu == "scissor":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "scissor":
             if cpu == "paper":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         elif hand == "paper":
             if cpu == "rock":
                 result_message = "{}の勝ち".format(name)
+                is_win = True
             else:
                 result_message = "{}の負け".format(name)
         else:
             result_message = "後出しはダメです。"
 
+    # 渡したいデータを先に定義しておいてもいいし、テンプレートを先に作っておいても良い
     return render_template('janken_play.html',
                            result_message=result_message,
                            name=name,
                            hand=hand,
-                           cpu=cpu)
+                           cpu=cpu,
+                           is_win=is_win)
 
 if __name__ == '__main__':
     # portは適宜書き換えてください
