@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>占い結果</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='uranai.css') }}">
+</head>
+<body>
+  <main class="uranai-card">
+    <h1>🔮 占い結果 🔮</h1>
+    <p class="target-name">{{ name }} さんの今日の運勢</p>
+    
+    <div class="rank-display">
+      <span class="rank-label">運勢レベル:</span>
+      <span class="rank-value rank-{{ rank }}">★ {{ rank }} / 5</span>
+    </div>
+
+    <p class="result-message">{{ message }}</p>
+
+    <button type="button" class="uranai-btn" onclick="window.history.back(); return false;">もう一度占う</button>
+  </main>
+</body>
+</html>

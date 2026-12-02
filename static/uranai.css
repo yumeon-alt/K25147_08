@@ -1,0 +1,116 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #1e1035, #4a154b);
+  color: #333;
+}
+
+.uranai-card {
+  background: #ffffff;
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  width: 90%;
+  max-width: 440px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: #4a154b;
+}
+
+.input-group {
+  margin-bottom: 1.2rem;
+  text-align: left;
+}
+
+.input-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 0.4rem;
+  color: #444;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  font-size: 1rem;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+}
+
+.input-group input:focus {
+  border-color: #8e44ad;
+}
+
+.uranai-btn {
+  width: 100%;
+  padding: 0.8rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(to right, #8e44ad, #9b59b6);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: transform 0.1s ease;
+}
+
+.uranai-btn:active {
+  transform: scale(0.98);
+}
+
+.back-link {
+  margin-top: 1.2rem;
+}
+
+.back-link a {
+  color: #8e44ad;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.target-name {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  color: #555;
+}
+
+.rank-display {
+  margin: 1.5rem 0;
+}
+
+.rank-label {
+  font-size: 1rem;
+  margin-right: 0.5rem;
+}
+
+.rank-value {
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+.rank-5 { color: #e74c3c; }
+.rank-4 { color: #e67e22; }
+.rank-3 { color: #2ecc71; }
+.rank-2 { color: #3498db; }
+.rank-1 { color: #7f8c8d; }
+
+.result-message {
+  font-size: 1.1rem;
+  margin-bottom: 1.8rem;
+  line-height: 1.5;
+}
